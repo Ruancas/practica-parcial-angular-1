@@ -1,0 +1,55 @@
+<form>
+  <input type="text" [(ngModel)]="name" name="name" placeholder="Nombre de la receta" />
+  <button (click)="getRecetas(name)">Buscar</button>
+</form>
+
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Description</th>
+    <th>Ingredientes</th>
+    <th>Imagen</th>
+    <th>Detalles</th>
+  </tr>
+  <tr *ngFor="let receta of names">
+    <td>{{ receta.name }}</td>
+    <td>{{ receta.description }}</td>
+    <td>
+      <ul *ngFor="let ingredient of receta.ingredients">
+        <li>{{ ingredient.name }}</li>
+      </ul>
+    </td>
+    <td>
+        <img [src]="receta.image" referrerpolicy="no-referrer" width="100" [alt]="receta.name">
+    </td>
+    <td>
+      <button
+        (click)="getTraductor(receta.description)"
+        type="button"
+        class="btn btn-primary"
+        data-bs-toggle="modal"
+        data-bs-target="#exampleModal"
+      >
+        Traducir detalle
+      </button>
+    </td>
+  </tr>
+</table>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Traductor</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p>{{traduccion}}</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
